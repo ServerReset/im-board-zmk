@@ -21,6 +21,10 @@
     kscan0: kscan_0 {
         compatible = "zmk,kscan-gpio-matrix";
         diode-direction = "col2row";
+        /* Wake the board from deep sleep on any keypress. Without this the
+         * board goes to sleep after the idle timeout and no key brings it
+         * back - reset or USB is the only way out. */
+        wakeup-source;
         row-gpios = <&gpio0 6  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
                     <&gpio0 8  (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
                     <&gpio0 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>,
